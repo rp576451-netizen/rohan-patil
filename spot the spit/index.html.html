@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot the Spit | Clean India</title>
+<style>
+:root {
+  --green:#0e8275; --light:#f7faf9; --aqua:#20b2aa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:var(--light);color:#222}
+header{background:linear-gradient(90deg,var(--green),var(--aqua));color:#fff;padding:20px 10px;text-align:center}
+nav{display:flex;justify-content:center;gap:25px;margin-top:10px}
+nav a{color:#fff;text-decoration:none;font-weight:600;transition:.3s}
+nav a:hover{text-decoration:underline}
+.container{max-width:1000px;margin:40px auto;padding:30px;background:#fff;border-radius:12px;
+           box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.section-card{border:2px dashed var(--aqua);border-radius:12px;padding:25px;margin-top:25px;text-align:center;
+              transition:.3s;position:relative;overflow:hidden}
+.section-card:hover{box-shadow:0 0 10px rgba(32,178,170,.4)}
+.section-card h2{color:var(--green);margin-bottom:15px}
+input[type=file],input[type=text]{display:block;width:90%;margin:10px auto;padding:10px;border:1px solid #ccc;border-radius:6px}
+button{background:var(--green);color:#fff;border:none;padding:10px 25px;border-radius:6px;cursor:pointer;
+        font-size:1rem;transition:.3s}
+button:hover{background:#095a52}
+.points-box{margin-top:25px;text-align:center;font-weight:bold;color:var(--green)}
+.progress{width:80%;background:#e0f2f1;border-radius:10px;margin:10px auto;height:15px;overflow:hidden}
+.progress-bar{height:15px;background:var(--aqua);width:0;transition:width .4s}
+#map{margin-top:30px;border:1px solid #ddd;height:300px;border-radius:10px;
+     display:flex;align-items:center;justify-content:center;color:#777;font-style:italic}
+footer{text-align:center;margin-top:50px;padding:20px;background:var(--green);color:#fff;font-size:.9rem}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);
+       display:none;align-items:center;justify-content:center}
+.modal-content{background:#fff;padding:25px;border-radius:10px;text-align:center;width:300px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌍 Spot the Spit</h1>
+  <p>Together for a Spit-Free India</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="section-card">
+    <h2>🧹 Upload Spitting Spot</h2>
+    <input type="file" id="spotPhoto" accept="image/*">
+    <input type="text" id="spotLoc" placeholder="Enter location of spot">
+    <button onclick="submitSpot()">Submit Spot</button>
+  </div>
+
+  <div class="section-card">
+    <h2>🚫 Upload Evidence (Private)</h2>
+    <p style="font-size:.9rem;color:#666">Blur faces before uploading. For municipal review only.</p>
+    <input type="file" id="evidPhoto" accept="image/*">
+    <input type="text" id="evidLoc" placeholder="Enter location of incident">
+    <button onclick="submitEvidence()">Submit Evidence</button>
+  </div>
+
+  <div class="points-box" id="points">Your Clean Points: 0</div>
+  <div class="progress"><div class="progress-bar" id="bar"></div></div>
+
+  <div id="map">🗺️ Your reports will appear on the map here</div>
+</div>
+
+<div class="modal" id="popup">
+  <div class="modal-content">
+    <h3>✅ Report Submitted</h3>
+    <p id="msg"></p>
+    <button onclick="closePop()">OK</button>
+  </div>
+</div>
+
+<footer>© 2026 Spot the Spit | Made with ❤️ for a cleaner India</footer>
+
+<script>
+let points=0;
+function openPop(message){
+  document.getElementById('msg').innerText=message;
+  document.getElementById('popup').style.display='flex';
+}
+function closePop(){
+  document.getElementById('popup').style.display='none';
+}
+function updatePoints(){
+  document.getElementById('points').innerText='Your Clean Points: '+points;
+  const width=Math.min(points*2,100);
+  document.getElementById('bar').style.width=width+'%';
+}
+function submitSpot(){
+  const p=document.getElementById('spotPhoto').files[0];
+  const loc=document.getElementById('spotLoc').value.trim();
+  if(!p||!loc){alert('Please upload photo and location');return;}
+  points+=10; updatePoints();
+  document.getElementById('spotPhoto').value='';document.getElementById('spotLoc').value='';
+  document.getElementById('map').innerHTML=`📍 Report added at <b>${loc}</b><br>Cleaners notified.`;
+  openPop("Thank you! Cleaners will visit soon. +10 Clean Points!");
+}
+function submitEvidence(){
+  const p=document.getElementById('evidPhoto').files[0];
+  const loc=document.getElementById('evidLoc').value.trim();
+  if(!p||!loc){alert('Please upload photo and location');return;}
+  points+=5; updatePoints();
+  document.getElementById('evidPhoto').value='';document.getElementById('evidLoc').value='';
+  openPop("Evidence submitted securely for review. +5 Clean Points!");
+}
+</script>
+</body>
+</html>
